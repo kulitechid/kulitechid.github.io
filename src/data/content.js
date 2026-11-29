@@ -46,6 +46,35 @@ export const PRODUCTS = [
       { label: "Ketentuan Penggunaan", href: "/kanguru-siaga/term-of-use" },
     ],
   },
+  {
+    id: "nippia-web",
+    title: "Nippia — SKD Master",
+    subtitle: "Platform Web & AI Persiapan Mandiri CPNS SKD (TWK, TIU, TKP)",
+    category: "EdTech & Exam Prep Web App",
+    badge: "In-House Product",
+    status: "Live Production",
+    isLive: true,
+    liveUrl: "https://nippia.my.id",
+    description:
+      "Nippia adalah platform web edukasi independen untuk persiapan Seleksi Kompetensi Dasar (SKD) CPNS secara terstruktur. Dilengkapi simulasi CAT 110 soal/100 menit berstandar BKN-style, Tryout Live Akbar serentak, 41 unit Campaign belajar harian, Buku Kesalahan Pintar (spaced repetition), serta analisis diagnostik kelemahan per sub-topik.",
+    highlights: [
+      "Simulasi CAT 110 Soal / 100 Menit (TWK, TIU, TKP) & Tryout Live Akbar serentak",
+      "41 Unit Campaign Belajar Harian & Drilling 24 Topik + Soal Figural SVG interaktif",
+      "Buku Kesalahan Pintar (H+1 s/d H+14) & 45 Dek Kartu Hafalan 3D terstruktur",
+      "Analisis Kelemahan berbasis data, Perencana 14 Hari & AI Tutor terpandu",
+    ],
+    techStack: ["React 18", "TypeScript", "Tailwind CSS v4", "Express v5", "PostgreSQL 16", "Prisma ORM"],
+    accentColor: "from-emerald-500/20 via-teal-500/10 to-transparent",
+    borderColor: "hover:border-emerald-500/40",
+    badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
+    mockupType: "edtech",
+    legalLinks: [
+      { label: "Buka nippia.my.id", href: "https://nippia.my.id", external: true, primary: true },
+      { label: "Overview Produk", href: "/nippia" },
+      { label: "Privacy Policy", href: "/nippia/privacy-policy" },
+      { label: "Terms", href: "/nippia/terms" },
+    ],
+  },
 ];
 
 export const SERVICES = [

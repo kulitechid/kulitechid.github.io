@@ -161,6 +161,15 @@ export default function Footer({ isHome = true }) {
                 <div className="text-xs text-slate-400">Platform Edukasi Independen Persiapan SKD CPNS &amp; Simulasi CAT</div>
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono">
                   <a
+                    href="https://nippia.my.id"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-cyan-400/90 hover:text-cyan-300 hover:underline transition-colors"
+                  >
+                    nippia.my.id
+                  </a>
+                  <span className="text-slate-600">•</span>
+                  <a
                     href="/nippia"
                     className="text-emerald-400/90 hover:text-emerald-300 hover:underline transition-colors"
                   >

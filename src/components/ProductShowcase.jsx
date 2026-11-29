@@ -3,12 +3,40 @@ import {
   Sparkles, 
   Compass, 
   HeartPulse, 
+  GraduationCap,
   ExternalLink, 
   MessageCircle, 
   CheckCircle,
   ChevronRight
 } from "lucide-react";
 import { PRODUCTS, CONTACT_INFO } from "../data/content";
+
+const PRODUCT_THEMES = {
+  travel: {
+    Icon: Compass,
+    topBar: "from-cyan-400 via-blue-500 to-indigo-500",
+    iconBox: "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20",
+    checkIcon: "text-cyan-400",
+    linkPill: "text-cyan-300 bg-cyan-500/10 border-cyan-500/25 hover:bg-cyan-500/20 hover:border-cyan-400/40",
+    primaryPill: "text-slate-950 bg-cyan-400 border-cyan-300 hover:bg-cyan-300 font-semibold",
+  },
+  health: {
+    Icon: HeartPulse,
+    topBar: "from-amber-400 via-orange-500 to-rose-500",
+    iconBox: "bg-amber-500/10 text-amber-400 border border-amber-500/20",
+    checkIcon: "text-amber-400",
+    linkPill: "text-amber-300 bg-amber-500/10 border-amber-500/25 hover:bg-amber-500/20 hover:border-amber-400/40",
+    primaryPill: "text-slate-950 bg-amber-400 border-amber-300 hover:bg-amber-300 font-semibold",
+  },
+  edtech: {
+    Icon: GraduationCap,
+    topBar: "from-emerald-400 via-teal-500 to-cyan-500",
+    iconBox: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
+    checkIcon: "text-emerald-400",
+    linkPill: "text-emerald-300 bg-emerald-500/10 border-emerald-500/25 hover:bg-emerald-500/20 hover:border-emerald-400/40",
+    primaryPill: "text-slate-950 bg-emerald-400 border-emerald-300 hover:bg-emerald-300 font-semibold",
+  },
+};
 
 export default function ProductShowcase() {
   return (
@@ -34,47 +62,53 @@ export default function ProductShowcase() {
         </div>
 
         {/* Product Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
           {PRODUCTS.map((product) => {
-            const isLombok = product.id === "lombok-explorer";
+            const theme = PRODUCT_THEMES[product.mockupType] || PRODUCT_THEMES.travel;
+            const ThemeIcon = theme.Icon;
+            const statusClasses = product.isLive
+              ? "text-emerald-300/95 bg-emerald-500/10 border-emerald-500/25"
+              : "text-amber-300/90 bg-amber-500/10 border-amber-500/20";
+            const statusDotClasses = product.isLive ? "bg-emerald-400" : "bg-amber-400";
+
             return (
-              <div
+              <article
                 key={product.id}
                 className="group relative rounded-3xl bg-[#0c101c]/90 border border-white/10 overflow-hidden hover:border-white/20 transition-all duration-300 flex flex-col justify-between shadow-xl"
               >
                 {/* Glow accent header inside the card */}
-                <div className={`h-2 w-full bg-gradient-to-r ${isLombok ? "from-cyan-400 via-blue-500 to-indigo-500" : "from-amber-400 via-orange-500 to-rose-500"}`} />
+                <div className={`h-2 w-full bg-gradient-to-r ${theme.topBar}`} />
 
-                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Top Badges */}
                     <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
                       <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${product.badgeColor}`}>
                         {product.badge}
                       </span>
-                      <span className="text-xs font-mono text-amber-300/90 flex items-center gap-1.5 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                      <span className={`text-xs font-mono flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border ${statusClasses}`}>
+                        <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${statusDotClasses}`}></span>
                         {product.status}
                       </span>
                     </div>
 
                     {/* Title & Subtitle */}
                     <div className="flex items-start gap-4">
-                      <div className={`p-3.5 rounded-2xl ${isLombok ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20" : "bg-amber-500/10 text-amber-400 border border-amber-500/20"}`}>
-                        {isLombok ? <Compass className="w-7 h-7" /> : <HeartPulse className="w-7 h-7" />}
+                      <div className={`p-3.5 rounded-2xl flex-shrink-0 ${theme.iconBox}`}>
+                        <ThemeIcon className="w-7 h-7" />
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+                        <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">
                           {product.title}
                         </h3>
-                        <p className="text-xs sm:text-sm text-slate-400 font-medium">
+                        <p className="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">
                           {product.subtitle}
                         </p>
                       </div>
                     </div>
 
                     {/* Description */}
-                    <p className="mt-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                    <p className="mt-5 text-sm text-slate-300 leading-relaxed">
                       {product.description}
                     </p>
 
@@ -85,7 +119,7 @@ export default function ProductShowcase() {
                       </div>
                       {product.highlights.map((item, idx) => (
                         <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-                          <CheckCircle className={`w-4 h-4 mt-0.5 flex-shrink-0 ${isLombok ? "text-cyan-400" : "text-amber-400"}`} />
+                          <CheckCircle className={`w-4 h-4 mt-0.5 flex-shrink-0 ${theme.checkIcon}`} />
                           <span>{item}</span>
                         </div>
                       ))}
@@ -103,14 +137,17 @@ export default function ProductShowcase() {
                       ))}
                     </div>
 
-                    {/* Legal Docs Links (if available) */}
+                    {/* Product & Legal Docs Links (if available) */}
                     {product.legalLinks?.length > 0 && (
-                      <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                      <div className="mt-5 flex flex-wrap items-center gap-2">
                         {product.legalLinks.map((doc) => (
                           <a
                             key={doc.href}
                             href={doc.href}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-500/25 hover:bg-amber-500/20 hover:border-amber-400/40 transition-colors"
+                            {...(doc.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                              doc.primary ? theme.primaryPill : theme.linkPill
+                            }`}
                           >
                             <span>{doc.label}</span>
                             <ExternalLink className="w-3 h-3" />
@@ -140,7 +177,7 @@ export default function ProductShowcase() {
                   </div>
 
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
