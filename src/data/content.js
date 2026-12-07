@@ -5,7 +5,9 @@ export const PRODUCTS = [
     subtitle: "Smart Travel Companion & Panduan Wisata Pulau Lombok",
     category: "Travel & Smart Tourism App",
     badge: "In-House Product",
-    status: "Ongoing Development",
+    status: "Live on Play Store",
+    isLive: true,
+    liveUrl: "https://play.google.com/store/apps/details?id=com.kangurusiaga.app",
     description:
       "Lombok Explorer adalah aplikasi panduan wisata dan perencana perjalanan cerdas (smart travel companion) yang dirancang khusus untuk mengeksplorasi keindahan Pulau Lombok secara komprehensif, mulai dari wisata pantai eksotis, pendakian Gunung Rinjani, budaya tradisi Sasak, hingga kuliner lokal autentik.",
     highlights: [
@@ -26,7 +28,9 @@ export const PRODUCTS = [
     subtitle: "Aplikasi Pendamping Digital Perawatan Bayi Prematur & BBLR",
     category: "Maternal & Infant Health Tech",
     badge: "In-House Product",
-    status: "Ongoing Development",
+    status: "Live on Play Store",
+    isLive: true,
+    liveUrl: "https://play.google.com/store/apps/details?id=com.kangurusiaga.app",
     description:
       "Kanguru Siaga adalah aplikasi pendamping digital ramah keluarga yang dirancang khusus untuk mendampingi orang tua dan tenaga kesehatan dalam merawat Bayi Berat Lahir Rendah (BBLR) dan bayi prematur di rumah. Melalui fitur timer kontak kulit Perawatan Metode Kanguru (PMK), grafik pertumbuhan terstandar internasional (Fenton & Buku KIA), alarm pengingat nutrisi/ASI teratur, serta panduan deteksi tanda bahaya, Kanguru Siaga hadir untuk memastikan si kecil tumbuh sehat, hangat, dan optimal dalam dekapan penuh cinta keluarga.",
     highlights: [
@@ -41,6 +45,12 @@ export const PRODUCTS = [
     badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/30",
     mockupType: "health",
     legalLinks: [
+      {
+        label: "Unduh di Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.kangurusiaga.app",
+        external: true,
+        primary: true,
+      },
       { label: "Overview Produk", href: "/kanguru-siaga" },
       { label: "Kebijakan Privasi", href: "/kanguru-siaga/privacy-policy" },
       { label: "Ketentuan Penggunaan", href: "/kanguru-siaga/term-of-use" },

@@ -264,11 +264,13 @@ export default function KanguruSiagaLandingPage() {
                 {/* Primary Action Buttons */}
                 <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                   <a
-                    href="#download"
+                    href="https://play.google.com/store/apps/details?id=com.kangurusiaga.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-rose-400 via-pink-300 to-amber-300 hover:from-rose-300 hover:to-amber-200 shadow-lg shadow-rose-500/25 hover:shadow-rose-500/40 transition-all hover:-translate-y-0.5 active:translate-y-0"
                   >
                     <Smartphone className="w-4 h-4 text-slate-950" />
-                    <span>Dapatkan Aplikasi Android</span>
+                    <span>Unduh di Google Play</span>
                     <ArrowRight className="w-4 h-4 text-slate-950" />
                   </a>
 
@@ -907,7 +909,7 @@ export default function KanguruSiagaLandingPage() {
 
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                   <a
-                    href="https://play.google.com/store"
+                    href="https://play.google.com/store/apps/details?id=com.kangurusiaga.app"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-rose-400 via-pink-300 to-amber-300 hover:from-rose-300 hover:to-amber-200 shadow-xl shadow-rose-500/25 transition-all hover:-translate-y-0.5"

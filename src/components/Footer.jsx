@@ -131,6 +131,15 @@ export default function Footer({ isHome = true }) {
                 <div className="text-xs text-slate-400">Pendamping Perawatan Khusus Bayi Berat Lahir Rendah di Rumah</div>
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono">
                   <a
+                    href="https://play.google.com/store/apps/details?id=com.kangurusiaga.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-amber-300 hover:text-amber-200 hover:underline transition-colors font-semibold"
+                  >
+                    Google Play ↗
+                  </a>
+                  <span className="text-slate-600">•</span>
+                  <a
                     href="/kanguru-siaga"
                     className="text-amber-400/90 hover:text-amber-300 hover:underline transition-colors"
                   >
